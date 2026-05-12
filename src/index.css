@@ -1,0 +1,134 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 20% 97%; /* #F9F8F6 米白 */
+    --foreground: 154 10% 19%; /* #2C3531 深墨绿灰 */
+
+    --card: 40 20% 97%;
+    --card-foreground: 154 10% 19%;
+
+    --popover: 40 20% 97%;
+    --popover-foreground: 154 10% 19%;
+
+    --primary: 104 11% 57%; /* #8A9A86 鼠尾草绿 */
+    --primary-foreground: 40 20% 97%;
+
+    --secondary: 46 65% 86%; /* #F4E8C1 浅黄 */
+    --secondary-foreground: 154 10% 19%;
+
+    --muted: 154 10% 85%;
+    --muted-foreground: 154 10% 40%;
+
+    --accent: 157 20% 79%; /* #C2D3CD 浅蓝/青 */
+    --accent-foreground: 154 10% 19%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 20% 97%;
+
+    --border: 154 10% 85%;
+    --input: 154 10% 85%;
+    --ring: 104 11% 57%;
+
+    --radius: 1.5rem; /* 大圆角 24px */
+
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 154 10% 19%;
+    --sidebar-primary: 104 11% 57%;
+    --sidebar-primary-foreground: 40 20% 97%;
+    --sidebar-accent: 157 20% 79%;
+    --sidebar-accent-foreground: 154 10% 19%;
+    --sidebar-border: 154 10% 85%;
+    --sidebar-ring: 104 11% 57%;
+  }
+
+  .dark {
+    --background: 154 10% 19%;
+    --foreground: 40 20% 97%;
+
+    --card: 154 10% 19%;
+    --card-foreground: 40 20% 97%;
+
+    --popover: 154 10% 19%;
+    --popover-foreground: 40 20% 97%;
+
+    --primary: 104 11% 57%;
+    --primary-foreground: 40 20% 97%;
+
+    --secondary: 154 10% 30%;
+    --secondary-foreground: 40 20% 97%;
+
+    --muted: 154 10% 30%;
+    --muted-foreground: 154 10% 70%;
+
+    --accent: 154 10% 30%;
+    --accent-foreground: 40 20% 97%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 97%;
+
+    --border: 154 10% 30%;
+    --input: 154 10% 30%;
+    --ring: 104 11% 57%;
+
+    --sidebar-background: 154 10% 19%;
+    --sidebar-foreground: 40 20% 97%;
+    --sidebar-primary: 104 11% 57%;
+    --sidebar-primary-foreground: 40 20% 97%;
+    --sidebar-accent: 154 10% 30%;
+    --sidebar-accent-foreground: 40 20% 97%;
+    --sidebar-border: 154 10% 30%;
+    --sidebar-ring: 104 11% 57%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .brand-font {
+    font-family: 'Dancing Script', cursive;
+  }
+  .brand-font-cn {
+    font-family: 'Zhi Mang Xing', cursive;
+  }
+  
+  .healing-shadow {
+    box-shadow: 0 10px 30px -10px rgba(138, 154, 134, 0.15);
+  }
+  
+  .healing-shadow-hover {
+    transition: all 0.3s ease-out;
+  }
+  
+  .healing-shadow-hover:hover {
+    box-shadow: 0 20px 40px -15px rgba(138, 154, 134, 0.25);
+    transform: translateY(-4px);
+  }
+}
+
+/* 艺术字字体导入 */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Zhi+Mang+Xing&display=swap');
