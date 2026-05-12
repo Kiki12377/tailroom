@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Toaster } from 'sonner';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
+import MusicPlayer from '@/components/MusicPlayer';
 import { AuthProvider } from '@/contexts/AuthContext';
 import routes from './routes';
 import LoginPage from '@/pages/LoginPage';
@@ -15,7 +16,7 @@ const App: React.FC = () => {
       <AuthProvider>
         <div className="flex flex-col min-h-screen">
           <Header />
-          <main className="flex-grow">
+          <main className="flex-grow pb-28">
             <Routes>
               {routes.map((route, index) => (
                 <Route key={index} path={route.path} element={route.element} />
@@ -28,6 +29,7 @@ const App: React.FC = () => {
           </main>
           <Footer />
         </div>
+        <MusicPlayer />
         <Toaster richColors position="top-center" />
       </AuthProvider>
     </Router>
