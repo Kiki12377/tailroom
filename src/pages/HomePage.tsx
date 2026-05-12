@@ -118,43 +118,71 @@ const HomePage: React.FC = () => {
     <div className="min-h-screen bg-background relative overflow-x-hidden">
       {/* Clover background decorations */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        {/* Top-left cluster */}
-        <svg className="absolute -top-6 -left-4 w-40 h-40 opacity-[0.07] text-primary rotate-12" viewBox="0 0 120 120" fill="currentColor">
+        {/* shared clover path — each SVG re-uses the same path */}
+
+        {/* Top-left large — slow float */}
+        <svg style={{'--clover-duration':'9s','--clover-delay':'0s','--clover-base-rotate':'12deg'} as React.CSSProperties}
+          className="clover-float absolute -top-6 -left-4 w-40 h-40 opacity-20 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        <svg className="absolute top-24 left-12 w-20 h-20 opacity-[0.05] text-primary -rotate-6" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Top-left small — drift */}
+        <svg style={{'--clover-duration':'7s','--clover-delay':'-2s','--clover-base-rotate':'-6deg'} as React.CSSProperties}
+          className="clover-drift absolute top-24 left-12 w-20 h-20 opacity-15 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        {/* Top-right */}
-        <svg className="absolute top-10 right-16 w-28 h-28 opacity-[0.06] text-primary rotate-45" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Top-right medium — slow spin */}
+        <svg style={{'--clover-duration':'22s','--clover-delay':'-5s'} as React.CSSProperties}
+          className="clover-spin absolute top-10 right-16 w-28 h-28 opacity-18 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        <svg className="absolute -top-8 right-1/3 w-16 h-16 opacity-[0.04] text-primary rotate-12" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Top-center small — float */}
+        <svg style={{'--clover-duration':'6s','--clover-delay':'-1s','--clover-base-rotate':'12deg'} as React.CSSProperties}
+          className="clover-float absolute -top-8 right-1/3 w-16 h-16 opacity-13 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        {/* Mid-left */}
-        <svg className="absolute top-1/3 -left-6 w-36 h-36 opacity-[0.05] text-primary -rotate-20" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Mid-left large — drift */}
+        <svg style={{'--clover-duration':'11s','--clover-delay':'-3s','--clover-base-rotate':'-20deg'} as React.CSSProperties}
+          className="clover-drift absolute top-1/3 -left-6 w-36 h-36 opacity-15 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        {/* Mid-right */}
-        <svg className="absolute top-1/2 -right-4 w-32 h-32 opacity-[0.06] text-primary rotate-30" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Mid-right — slow spin */}
+        <svg style={{'--clover-duration':'28s','--clover-delay':'-8s'} as React.CSSProperties}
+          className="clover-spin absolute top-1/2 -right-4 w-32 h-32 opacity-18 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        {/* Center scattered */}
-        <svg className="absolute top-[45%] left-1/4 w-14 h-14 opacity-[0.04] text-primary rotate-15" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Center-left small — float */}
+        <svg style={{'--clover-duration':'8s','--clover-delay':'-4s','--clover-base-rotate':'15deg'} as React.CSSProperties}
+          className="clover-float absolute top-[45%] left-1/4 w-14 h-14 opacity-13 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        <svg className="absolute top-[60%] right-1/4 w-20 h-20 opacity-[0.05] text-primary -rotate-12" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Center-right — drift */}
+        <svg style={{'--clover-duration':'9s','--clover-delay':'-6s','--clover-base-rotate':'-12deg'} as React.CSSProperties}
+          className="clover-drift absolute top-[60%] right-1/4 w-20 h-20 opacity-16 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        {/* Bottom */}
-        <svg className="absolute bottom-10 left-8 w-24 h-24 opacity-[0.06] text-primary rotate-25" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Bottom-left — float */}
+        <svg style={{'--clover-duration':'10s','--clover-delay':'-1.5s','--clover-base-rotate':'25deg'} as React.CSSProperties}
+          className="clover-float absolute bottom-10 left-8 w-24 h-24 opacity-18 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        <svg className="absolute -bottom-4 right-12 w-32 h-32 opacity-[0.05] text-primary -rotate-15" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Bottom-right large — spin */}
+        <svg style={{'--clover-duration':'20s','--clover-delay':'-10s'} as React.CSSProperties}
+          className="clover-spin absolute -bottom-4 right-12 w-32 h-32 opacity-15 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
-        <svg className="absolute bottom-1/3 left-1/3 w-12 h-12 opacity-[0.04] text-primary rotate-45" viewBox="0 0 120 120" fill="currentColor">
+
+        {/* Bottom-center tiny — drift */}
+        <svg style={{'--clover-duration':'7s','--clover-delay':'-3.5s','--clover-base-rotate':'45deg'} as React.CSSProperties}
+          className="clover-drift absolute bottom-1/3 left-1/3 w-12 h-12 opacity-13 text-primary" viewBox="0 0 120 120" fill="currentColor">
           <path d="M60 60 C60 40 40 20 30 30 C20 40 40 60 60 60Z M60 60 C80 60 100 40 90 30 C80 20 60 40 60 60Z M60 60 C60 80 80 100 90 90 C100 80 80 60 60 60Z M60 60 C40 60 20 80 30 90 C40 100 60 80 60 60Z M60 60 L60 95"/>
         </svg>
       </div>

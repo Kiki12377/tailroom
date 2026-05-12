@@ -130,5 +130,35 @@ All colors MUST be HSL.
   }
 }
 
+/* 四叶草动画 */
+@keyframes clover-float {
+  0%, 100% { transform: translateY(0px) rotate(var(--clover-base-rotate, 0deg)); }
+  33%       { transform: translateY(-14px) rotate(calc(var(--clover-base-rotate, 0deg) + 6deg)); }
+  66%       { transform: translateY(-6px) rotate(calc(var(--clover-base-rotate, 0deg) - 4deg)); }
+}
+@keyframes clover-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes clover-drift {
+  0%, 100% { transform: translateX(0px) translateY(0px) rotate(var(--clover-base-rotate, 0deg)); }
+  25%       { transform: translateX(8px) translateY(-10px) rotate(calc(var(--clover-base-rotate, 0deg) + 8deg)); }
+  50%       { transform: translateX(4px) translateY(-18px) rotate(calc(var(--clover-base-rotate, 0deg) + 3deg)); }
+  75%       { transform: translateX(-6px) translateY(-8px) rotate(calc(var(--clover-base-rotate, 0deg) - 5deg)); }
+}
+
+.clover-float {
+  animation: clover-float var(--clover-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--clover-delay, 0s);
+}
+.clover-spin {
+  animation: clover-spin-slow var(--clover-duration, 18s) linear infinite;
+  animation-delay: var(--clover-delay, 0s);
+}
+.clover-drift {
+  animation: clover-drift var(--clover-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--clover-delay, 0s);
+}
+
 /* 艺术字字体导入 */
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Zhi+Mang+Xing&display=swap');
