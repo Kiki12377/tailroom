@@ -1,3 +1,7 @@
+# 欢迎使用你的秒哒应用代码包
+秒哒应用链接
+    URL:https://www.miaoda.cn/projects/app-6ne2rrwdb2td
+
 # 宠物守护精灵 🐾
 
 专业且贴心的宠物养育服务平台，为您的毛孩子提供全方位的健康守护。
